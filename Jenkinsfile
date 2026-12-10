@@ -25,7 +25,7 @@ pipeline{
         }
         stage("Deploy"){
             steps{
-                sh "docker run -d -p 5500:80 appcontainer app"
+                sh "docker run -d -p 5500:80 --name appcontainer app"
             }
         }
     }
