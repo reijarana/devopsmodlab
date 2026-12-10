@@ -23,6 +23,11 @@ pipeline{
                 sh "docker build -t app ."
             }
         }
+        stage("Deploy"){
+            steps{
+                sh "docker run -d -p 5500:80 appcontainer app"
+            }
+        }
     }
     post {
         always{
