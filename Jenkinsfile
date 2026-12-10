@@ -8,29 +8,20 @@ pipeline{
     //    timeout()}
 
     stages{
-        stage("make a directory"){
-            options{
-                retry(2)
-            }
+        stage("Init"){
             steps{
-                sh """
-                    if [ ! -d test ]; then
-                    mkdir test
-                    else
-                        echo "not built"
-                        fi
-                """
+                echo "Initialising pipeline"
             }
         }
-        stage("Add a file to directory"){
+        stage("Security Scan"){
             steps{
-                sh "touch test/file1.txt"
+                sh "trivy fs -f json -o results.json ."
             }
         }
     }
     post {
         always{
-            archiveArtifacts artifacts: 'test/file1.txt', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'results.json', allowEmptyArchive: true
         }
     }
 
