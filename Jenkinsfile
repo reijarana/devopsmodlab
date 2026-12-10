@@ -18,6 +18,11 @@ pipeline{
                 sh "trivy fs -f json -o results.json ."
             }
         }
+        stage("Build"){
+            steps{
+                sh "docker build -t app ."
+            }
+        }
     }
     post {
         always{
