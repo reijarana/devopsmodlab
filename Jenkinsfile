@@ -15,7 +15,7 @@ pipeline{
         }
         stage("Security Scan"){
             steps{
-                sh "trivy fs -f json -o results.json ."
+                sh "trivy fs -format json -o results.json ."
             }
         }
         stage("Build"){
